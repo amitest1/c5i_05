@@ -1,0 +1,101 @@
+Problem statement….
+
+Add idempotency to POST /transfers so retrying the same request does not create a duplicate transfer…
+
+
+ 
+###################
+
+FEATURE
+Add Idempotency  PROBLEM
+Client may retry after losing a response
+
+BUSINESS OBJECTIVE
+Prevent duplication execution of same logical transfer
+
+REQUIREMENT:
+A repeated logical request must not execute transfer twice
+
+ACCEPTANCE CRITERIA:
+Given a successful transfer with key K, when the say logical request with key K is repeated, no second financial mutation occurs.
+
+
+
+Do not design or modify code.
+Frame this transfer-idempotency problem.
+Return actors, current pain, business impact, desired outcome, success signal, constraints, impact of change( blast-radius),  non-goals and business questions.
+Keep facts and separate facts from assumptions.
+
+
+############ understanding flow
+
+Do not design.
+Read the transfer flow.
+Return:
+1> verified facts
+2> technical assumptions
+3> decision reguiring business approval
+4> Dependency framing
+
+
+######### Implementing solution
+Implement transfer idempotency based on the requirements and decisions established above
+
+Before changing code:
+
+1> Read the existing transfer flow end to end
+2> Identify the actual mutation/transaction boundary and existing dependency and error-handling patterns
+3> Do not redesign or refactor/alter unrelated code
+
+Implement the minimal change required so that A repeated logical request must not execute transfer twice
+
+Handle and Test:
+
+1> Successful retry after lost response
+2> same key + same response
+3> same key + different request
+4> different key + different request
+5> Add maximum 2-3 major test cases which are missing and required
+5> failure/retry scenario
+6> restart scenario
+7> Error handling
+8> Test load handling and report any failure scenarios
+
+Follow existing project conventions. Do not invent business rules.
+
+After implementation, briefly report:-
+
+1> what files changed
+2> whether a new database was created
+3> tests added/run
+4> behavioural implemented
+5> any assumption made on final outcome or any unresolved business decision
+
+
+############## creating document based on problem and solution
+
+Create docs/brd/transfer-repository.md
+
+I aCreate a professional, simple plain English. Client sharable technical finding and solution document based on the work performed and context above
+
+IMPORTANT:
+- Do not modify any code
+- DO NOT invent any new findings, root causes, business impacts or implementation
+- Based the document only on:
+    - Actual findings
+    - Actual repository code
+    - Tests
+    - Configuration changed
+    - Execution/test results
+    - Explicit requirements provided in this task
+- Clearly distinguish between
+    - Evidence
+    - Root cause
+    - Recommendations
+    - Assumptions
+    - Solution Implemented with evidence
+- Use professional, neutral , factual language
+- Avoid blaming team or individual
+- Do not expose internal agent reasoning or chain of thoughts
+- If something cannot be verified from repository or execution evidence, explicitly state “not verified from available evidence”
+- Keep the document precise under 200 lines

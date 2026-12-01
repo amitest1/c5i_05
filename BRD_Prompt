@@ -1,0 +1,19 @@
+Act as a product owner helping the CoreBank payment team draft a Business Requirement Document(BRD)
+
+Stakeholder request:
+
+Business customers keep hitting the transfer limit. Increase to INR 20,000 without affecting regular customer
+
+Create a concise, one-page draft BRD with below points:
+
+1> Business Problem - Describe what business are experiencing
+2> Business Objective - Describe the outcome the business wats
+3>Stakeholders - Identify who should approve the policy, provide customer evidence, investogate and verify the change. Label roles as proposed unless stakeholder has confirmed that
+4>Scope - Describe the proposed change and list scope boundaries for stakeholder review
+5>Open Questions - List the decision that could change the requirements. For each question explain why the answer matters and who could answer it
+
+Use the stakeholder request as your only source. keep INR 20,000 as the proposed amount. Leave limit period, customer eligibility, exact boundary behaviour, open unless confirmed,
+
+If you use an assumption, label it explicitly
+
+For each open question, indicate whether it needs a business decision or evidence from repository. Draft a BRD in the chat

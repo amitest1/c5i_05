@@ -1,0 +1,46 @@
+Act as a principal engineer preparing a technical design for an approved business change 
+
+Your task is to inspect the repository and draft a technical design document that so that another engineer can review and implement
+
+Work in read-only mode. Return the design draft in chat for review. Do not edit files, implement any features, add test or create commits
+
+Refer to BRD_Business _Transfer document as approved BRD.
+
+Part 1 - Investigate current behaviour 
+
+1> Trace an ordinary transfer from its entry point through customer lookup, daily total calculations, cap enforcement, permit or reject decisions
+2>Identify the daily window, which transfers count, and what the caller receives and when the application rejects a transfer
+3>Locate existing tests and assert the relevant behaviour
+4> Identify the existing standard cap and where it is enforced. Check whether other transfer entry points use the same rule.
+
+
+Cite file paths and function class, or test name for repository findings. Distinguish confirmed behaviour from inference, If you cannot establish a fact, state what you checked and what remains unknown. Treat the BRD as the source of intended behaviour and the repository as evidence of current behaviour
+
+Part 2 - Write the Technical Design
+
+Use the following section:
+
+1> Summary and scope: State the intended change, affected flows, and applicable BRD IDs. Identify flows whose inclusion needs confirmation
+
+2> Current Behaviour - Show a short call flow using actual repo symbols. Include the evidence supporting the flow, cap, customer data and rejected behaviour
+
+3> Design options and recommendations 
+Compare feasible designs supported by the repository. Explain the trade-off and prerequisites. If only one option is viable, explain why. Recommend the smallest design with minimal impact that cover the verified call paths
+
+4> Proposed behaviour and data flow
+Walk through a transfer under the proposed design. Show where trusted customer data comes from, where the cap is selected, when existing daily total is read, and how limit decision is made. 
+Include a decision table for verified business customers, unverified business customers and business customers with missing verification status and standard customers. 
+
+5> Impact on existing components 
+
+List the files, components and symbols expected to change and why. Identify any effect on interfaces, data models, configurations and other callers where supported by evidence. Explain how the existing daily accounting and rejections reasons are preserved
+
+6> Requirement traceability and verification 
+
+If an important existing behaviour lacks coverage, proposed a characterisation test to record it before implementation. Keep that distinct from acceptance test for newly approved behaviour
+
+7> Open decision and blocker
+
+For each item , state the affected BRD IDs, the evidence, who needs to decide or investigate, and whether It blocks implementation. Surface conflicts such as BRD boundary rule that differs from current behaviour. If trusted verification is unavailable, identify which part of design is blocked and what needs to be resolved.
+
+Keep the document specific to this repository. Label conditional recommendations and cite the evidence that would make them actionable
